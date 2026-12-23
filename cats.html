@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>貓咪圖鑑｜喵星日常</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+
+    <!-- 頁首導覽列 -->
+    <header class="header">
+        <div class="wrap head-inner">
+
+            <a class="brand" href="index.html">
+                MEOW DAILY
+                <small>喵星日常 · CAT LIFE</small>
+            </a>
+
+            <nav>
+                <ul class="nav">
+                    <li><a href="index.html">首頁</a></li>
+                    <li><a class="active" href="cats.html">貓咪圖鑑</a></li>
+                    <li><a href="care.html">養貓指南</a></li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- 貓咪圖鑑標題 -->
+        <section class="page-hero">
+            <div class="wrap">
+                <span class="eyebrow">CAT GALLERY</span>
+                <h1>貓咪圖鑑</h1>
+                <p>六位可愛的喵星居民，點擊「查看詳情」認識牠們！</p>
+            </div>
+        </section>
+
+        <!-- 六種貓咪介紹 -->
+        <section class="section">
+            <div class="wrap">
+
+                <div class="grid">
+
+                    <!-- 布偶貓 -->
+                    <article class="card">
+                        <img src="images/cat1.png" alt="布偶貓">
+                        <div class="card-body">
+                            <h3>布偶貓</h3>
+                            <p>藍色眼睛，性格溫柔親人。</p>
+                            <button class="detail-btn" data-cat="ragdoll">查看詳情 →</button>
+                        </div>
+                    </article>
+
+                    <!-- 緬因貓 -->
+                    <article class="card">
+                        <img src="images/cat2.jpg" alt="緬因貓">
+                        <div class="card-body">
+                            <h3>緬因貓</h3>
+                            <p>體型高大，毛髮蓬鬆又友善。</p>
+                            <button class="detail-btn" data-cat="mainecoon">查看詳情 →</button>
+                        </div>
+                    </article>
+
+                    <!-- 英國短毛貓 -->
+                    <article class="card">
+                        <img src="images/cat3.jpg" alt="英國短毛貓">
+                        <div class="card-body">
+                            <h3>英國短毛貓</h3>
+                            <p>圓臉厚毛，個性溫和沉穩。</p>
+                            <button class="detail-btn" data-cat="british">查看詳情 →</button>
+                        </div>
+                    </article>
+
+                    <!-- 暹羅貓 -->
+                    <article class="card">
+                        <img src="images/cat4.jpg" alt="暹羅貓">
+                        <div class="card-body">
+                            <h3>暹羅貓</h3>
+                            <p>深色臉部，愛撒嬌且喜歡互動。</p>
+                            <button class="detail-btn" data-cat="siamese">查看詳情 →</button>
+                        </div>
+                    </article>
+
+                    <!-- 米克斯貓 -->
+                    <article class="card">
+                        <img src="images/cat5.jpg" alt="米克斯貓">
+                        <div class="card-body">
+                            <h3>米克斯貓</h3>
+                            <p>毛色豐富、個性多樣，每隻都有獨特魅力。</p>
+                            <button class="detail-btn" data-cat="mix">查看詳情 →</button>
+                        </div>
+                    </article>
+
+                    <!-- 曼赤肯 -->
+                    <article class="card">
+                        <img src="images/cat6.jpg" alt="曼赤肯">
+                        <div class="card-body">
+                            <h3>曼赤肯</h3>
+                            <p>短腿萌樣、活潑好動，充滿好奇心與魅力。</p>
+                            <button class="detail-btn" data-cat="munchkin">查看詳情 →</button>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- 貓咪小知識 -->
+                <div class="notice">
+                    <p>
+                        🐾 貓咪小知識：貓咪每天平均睡眠約 12～16 小時，
+                        雖然看起來總是在睡覺，
+                        但其實牠們也需要適當的遊戲與活動！
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 貓咪詳情彈出視窗（Modal） -->
+    <div id="catModal" class="modal-overlay">
+        <div class="modal-box">
+            <button id="closeModal" class="modal-close" aria-label="關閉">✕</button>
+            <div class="modal-image">
+                <img id="modalImg" src="" alt="">
+            </div>
+            <div class="modal-content">
+                <span id="modalTag" class="tag">品種標籤</span>
+                <h2 id="modalTitle">貓咪名稱</h2>
+                <p id="modalDesc" class="modal-desc"></p>
+                <div class="modal-stats">
+                    <div class="stat-item"><small>體型</small><strong id="modalSize"></strong></div>
+                    <div class="stat-item"><small>掉毛量</small><strong id="modalShed"></strong></div>
+                    <div class="stat-item"><small>黏人度</small><strong id="modalClingy"></strong></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 頁尾 -->
+    <footer class="footer">
+        <div class="wrap">
+            <p>© 2026 MEOW DAILY 喵星日常 · 每天都值得被喵一下</p>
+        </div>
+    </footer>
+
+    <script>
+        $(document).ready(function () {
+            const catData = {
+                ragdoll: {
+                    name: "布偶貓",
+                    tag: "溫柔黏人 · 長毛",
+                    img: "images/cat1.png",
+                    desc: "以湛藍大眼與絲絨般的長毛聞名，被抱起時常像布偶一樣全身放鬆。個性溫順、喜歡跟著主人走動，非常適合室內陪伴。",
+                    size: "中大型",
+                    shed: "中高",
+                    clingy: "★★★★★"
+                },
+                mainecoon: {
+                    name: "緬因貓",
+                    tag: "溫柔巨人 · 長毛",
+                    img: "images/cat2.jpg",
+                    desc: "貓界中體型數一數二的大型貓，耳尖帶有帥氣的耳簇毛。雖然外表霸氣，但其實聲音細柔、性格聰明友善，被稱為溫柔的巨人。",
+                    size: "大型",
+                    shed: "高",
+                    clingy: "★★★★☆"
+                },
+                british: {
+                    name: "英國短毛貓",
+                    tag: "沉穩優雅 · 短毛",
+                    img: "images/cat3.jpg",
+                    desc: "擁有標誌性的圓潤臉頰與厚實短毛，情緒穩定且適應力強。不會過度黏人，但喜歡安靜待在主人身邊陪伴，是很好的室友。",
+                    size: "中型",
+                    shed: "中",
+                    clingy: "★★★☆☆"
+                },
+                siamese: {
+                    name: "暹羅貓",
+                    tag: "活潑愛講話 · 短毛",
+                    img: "images/cat4.jpg",
+                    desc: "臉部、耳朵與四肢帶有深色重點色，眼神靈動聰明。非常喜歡與人互動與對話，如果覺得寂寞，牠會主動叫你陪牠玩喔！",
+                    size: "中小型",
+                    shed: "低",
+                    clingy: "★★★★★"
+                },
+                mix: {
+                    name: "米克斯貓",
+                    tag: "獨特驚喜 · 多樣花色",
+                    img: "images/cat5.jpg",
+                    desc: "每一隻米克斯都是獨一無二的花色組合（橘貓、三花、虎斑、賓士等），普遍身體強健、適應力佳，個性更是充滿迷人的驚喜。",
+                    size: "中型",
+                    shed: "中",
+                    clingy: "依個體而定"
+                },
+                munchkin: {
+                    name: "曼赤肯",
+                    tag: "短腿萌主 · 活潑",
+                    img: "images/cat6.jpg",
+                    desc: "天生擁有可愛的短腿，奔跑與站立時格外討喜。雖然腿短短的，但好奇心與活動力一點都不輸其他貓咪，非常喜歡探索家裡每個角落。",
+                    size: "中小型",
+                    shed: "中",
+                    clingy: "★★★★☆"
+                }
+            };
+
+            // 貓咪詳情視窗（兩段式 Animation Queue：滑入微過頭 → 落回定位）
+            $(".detail-btn").on("click", function () {
+                const data = catData[$(this).data("cat")];
+                if (!data) return;
+
+                $("#modalImg").attr({ src: data.img, alt: data.name });
+                $("#modalTag").text(data.tag);
+                $("#modalTitle").text(data.name);
+                $("#modalDesc").text(data.desc);
+                $("#modalSize").text(data.size);
+                $("#modalShed").text(data.shed);
+                $("#modalClingy").text(data.clingy);
+
+                $("#catModal").css("display", "flex").hide().fadeIn(200);
+                $(".modal-box")
+                    .stop(true, true)
+                    .css({ marginTop: "32px", opacity: 0 })
+                    .animate({ marginTop: "-6px", opacity: 1 }, 200)
+                    .animate({ marginTop: "0px" }, 120);
+            });
+
+            function closeModal() {
+                $(".modal-box").stop(true, true).animate({ marginTop: "16px", opacity: 0 }, 160);
+                $("#catModal").fadeOut(180);
+            }
+
+            $("#closeModal").on("click", closeModal);
+            $("#catModal").on("click", function (e) {
+                if (e.target === this) closeModal();
+            });
+        });
+    </script>
+
+</body>
+</html>

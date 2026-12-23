@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>首頁｜喵星日常</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+
+    <!-- 頁首導覽列 -->
+    <header class="header">
+        <div class="wrap head-inner">
+
+            <a class="brand" href="index.html">
+                MEOW DAILY
+                <small>喵星日常 · CAT LIFE</small>
+            </a>
+
+            <nav>
+                <ul class="nav">
+                    <li><a class="active" href="index.html">首頁</a></li>
+                    <li><a href="cats.html">貓咪圖鑑</a></li>
+                    <li><a href="care.html">養貓指南</a></li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- 首頁主視覺 -->
+        <section class="hero">
+            <div class="wrap hero-inner">
+
+                <div class="hero-text">
+                    <span class="eyebrow">
+                        A LITTLE CAT, A LOT OF LOVE
+                    </span>
+
+                    <h1>
+                        有貓的日子，<br>
+                        <em>每天都很療癒。</em>
+                    </h1>
+
+                    <p>
+                        歡迎來到喵星日常！
+                        一起認識不同個性的貓咪，
+                        探索牠們的小習慣，
+                        讓每一天都多一點溫柔的陪伴。
+                    </p>
+
+                    <a class="button" href="cats.html">
+                        看看可愛的貓咪 →
+                    </a>
+                </div>
+
+                <div class="hero-picture">
+                    <img src="images/menu_cat.jpg" alt="可愛的貓咪">
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 人氣貓咪介紹 -->
+        <section class="section">
+            <div class="wrap">
+
+                <div class="section-head">
+                    <span class="eyebrow">MEET THE CATS</span>
+                    <h2>今天想認識哪隻喵？</h2>
+                    <p>點擊下方卡片按鈕，查看牠的小檔案與性格特點。</p>
+                </div>
+
+                <div class="grid">
+
+                    <!-- 布偶貓 -->
+                    <article class="card">
+                        <img src="images/cat1.png" alt="布偶貓">
+                        <div class="card-body">
+                            <h3>布偶貓</h3>
+                            <p>藍色眼睛，性格溫柔親人。</p>
+                            <button class="detail-btn" data-cat="ragdoll">查看詳情 →</button>
+                        </div>
+                    </article>
+
+                    <!-- 緬因貓 -->
+                    <article class="card">
+                        <img src="images/cat2.jpg" alt="緬因貓">
+                        <div class="card-body">
+                            <h3>緬因貓</h3>
+                            <p>體型高大，毛髮蓬鬆又友善。</p>
+                            <button class="detail-btn" data-cat="mainecoon">查看詳情 →</button>
+                        </div>
+                    </article>
+
+                    <!-- 英國短毛貓 -->
+                    <article class="card">
+                        <img src="images/cat3.jpg" alt="英國短毛貓">
+                        <div class="card-body">
+                            <h3>英國短毛貓</h3>
+                            <p>圓臉厚毛，個性溫和沉穩。</p>
+                            <button class="detail-btn" data-cat="british">查看詳情 →</button>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 養貓指南介紹 -->
+        <section class="section feature">
+            <div class="wrap feature-inner">
+
+                <div class="feature-panel">
+                    <span id="pawSymbol" class="symbol" title="點我試試動畫">🐾</span>
+                    <h2>懂一點貓，愛多一點。</h2>
+                    <p>用簡單的知識，打造適合貓咪的生活。</p>
+                </div>
+
+                <div>
+                    <span class="eyebrow">
+                        HAPPY CAT, HAPPY HOME
+                    </span>
+
+                    <h2>
+                        陪牠生活，<br>
+                        也要了解牠的需要。
+                    </h2>
+
+                    <p>
+                        從飲水、飲食，到玩耍與休息，
+                        貓咪的幸福藏在每一個日常小細節裡。
+                    </p>
+
+                    <a class="button outline" href="care.html">
+                        閱讀養貓指南 →
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 貓咪詳情彈出視窗（Modal） -->
+    <div id="catModal" class="modal-overlay">
+        <div class="modal-box">
+            <button id="closeModal" class="modal-close" aria-label="關閉">✕</button>
+            <div class="modal-image">
+                <img id="modalImg" src="" alt="">
+            </div>
+            <div class="modal-content">
+                <span id="modalTag" class="tag">品種標籤</span>
+                <h2 id="modalTitle">貓咪名稱</h2>
+                <p id="modalDesc" class="modal-desc"></p>
+                <div class="modal-stats">
+                    <div class="stat-item"><small>體型</small><strong id="modalSize"></strong></div>
+                    <div class="stat-item"><small>掉毛量</small><strong id="modalShed"></strong></div>
+                    <div class="stat-item"><small>黏人度</small><strong id="modalClingy"></strong></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 頁尾 -->
+    <footer class="footer">
+        <div class="wrap">
+            <p>© 2026 MEOW DAILY 喵星日常 · 每天都值得被喵一下</p>
+        </div>
+    </footer>
+
+    <script>
+        $(document).ready(function () {
+            const catData = {
+                ragdoll: {
+                    name: "布偶貓",
+                    tag: "溫柔黏人 · 長毛",
+                    img: "images/cat1.png",
+                    desc: "以湛藍大眼與絲絨般的長毛聞名，被抱起時常像布偶一樣全身放鬆。個性溫順、喜歡跟著主人走動，非常適合室內陪伴。",
+                    size: "中大型",
+                    shed: "中高",
+                    clingy: "★★★★★"
+                },
+                mainecoon: {
+                    name: "緬因貓",
+                    tag: "溫柔巨人 · 長毛",
+                    img: "images/cat2.jpg",
+                    desc: "貓界中體型數一數二的大型貓，耳尖帶有帥氣的耳簇毛。雖然外表霸氣，但其實聲音細柔、性格聰明友善，被稱為溫柔的巨人。",
+                    size: "大型",
+                    shed: "高",
+                    clingy: "★★★★☆"
+                },
+                british: {
+                    name: "英國短毛貓",
+                    tag: "沉穩優雅 · 短毛",
+                    img: "images/cat3.jpg",
+                    desc: "擁有標誌性的圓潤臉頰與厚實短毛，情緒穩定且適應力強。不會過度黏人，但喜歡安靜待在主人身邊陪伴，是很好的室友。",
+                    size: "中型",
+                    shed: "中",
+                    clingy: "★★★☆☆"
+                }
+            };
+
+            // 貓咪詳情視窗（兩段式 Animation Queue：滑入微過頭 → 落回定位）
+            $(".detail-btn").on("click", function () {
+                const data = catData[$(this).data("cat")];
+                if (!data) return;
+
+                $("#modalImg").attr({ src: data.img, alt: data.name });
+                $("#modalTag").text(data.tag);
+                $("#modalTitle").text(data.name);
+                $("#modalDesc").text(data.desc);
+                $("#modalSize").text(data.size);
+                $("#modalShed").text(data.shed);
+                $("#modalClingy").text(data.clingy);
+
+                $("#catModal").css("display", "flex").hide().fadeIn(200);
+                $(".modal-box")
+                    .stop(true, true)
+                    .css({ marginTop: "32px", opacity: 0 })
+                    .animate({ marginTop: "-6px", opacity: 1 }, 200)
+                    .animate({ marginTop: "0px" }, 120);
+            });
+
+            function closeModal() {
+                $(".modal-box").stop(true, true).animate({ marginTop: "16px", opacity: 0 }, 160);
+                $("#catModal").fadeOut(180);
+            }
+
+            $("#closeModal").on("click", closeModal);
+            $("#catModal").on("click", function (e) {
+                if (e.target === this) closeModal();
+            });
+
+            // 首頁肉球圖示（三段式 Animation Queue：右移淡出 → 左偏 → 回歸原位）
+            $("#pawSymbol").on("click", function () {
+                $(this)
+                    .stop(true, true)
+                    .animate({ left: "30px", opacity: 0.5 }, 300)
+                    .animate({ left: "-10px", opacity: 0.8 }, 250)
+                    .animate({ left: "0px", opacity: 1 }, 200);
+            });
+        });
+    </script>
+
+</body>
+</html>
